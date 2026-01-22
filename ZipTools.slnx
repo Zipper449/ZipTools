@@ -1,0 +1,29 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="2025_Debug" />
+    <BuildType Name="2026_Debug" />
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <BuildType Name="Revit2026_Debug" />
+    <Platform Name="Any CPU" />
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="ZipTools.2025/ZipTools.2025.csproj">
+    <BuildType Solution="2026_Debug|Any CPU" Project="2025_Debug" />
+    <Platform Solution="*|x64" Project="x64" />
+    <Build Solution="2026_Debug|Any CPU" Project="false" />
+    <Build Solution="2026_Debug|x64" Project="false" />
+    <Build Solution="Debug|x64" Project="false" />
+    <Build Solution="Release|x64" Project="false" />
+    <Build Solution="Revit2026_Debug|Any CPU" Project="false" />
+    <Build Solution="Revit2026_Debug|x64" Project="false" />
+  </Project>
+  <Project Path="ZipTools.2026/ZipTools.2026.csproj">
+    <BuildType Solution="2025_Debug|Any CPU" Project="2026_Debug" />
+    <Platform Solution="*|x64" Project="x64" />
+    <Build Solution="2025_Debug|*" Project="false" />
+  </Project>
+  <Project Path="ZipTools.Helpers/ZipTools.Helpers.shproj" />
+  <Project Path="ZipTools.Shared/ZipTools.Shared.shproj" />
+</Solution>

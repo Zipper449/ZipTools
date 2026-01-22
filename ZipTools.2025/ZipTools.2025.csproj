@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<RootNamespace>ZipTools._2025</RootNamespace>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<UseWindowsForms>true</UseWindowsForms>
+		<Configurations>Debug;Release;2026_Debug;2025_Debug;2024_Debug;Revit2026_Debug</Configurations>
+		<Platforms>AnyCPU;x64</Platforms>
+	</PropertyGroup>
+
+  <Import Project="..\ZipTools.Helpers\ZipTools.Helpers.projitems" Label="Shared" />
+
+  <Import Project="..\ZipTools.Shared\ZipTools.Shared.projitems" Label="Shared" />
+
+  <ItemGroup>
+    <Reference Include="RevitAPI">
+      <HintPath>..\..\..\..\..\..\Program Files\Autodesk\Revit 2025\RevitAPI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>..\..\..\..\..\..\Program Files\Autodesk\Revit 2025\RevitAPIUI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Post-build: copy assembly and write .addin manifest into Revit Addins folder for 2025 -->
+  <PropertyGroup>
+    <!-- Adjust this path if your machine uses a different ProgramData location -->
+    <RevitAddinsFolder>C:\ProgramData\Autodesk\Revit\Addins\2025</RevitAddinsFolder>
+    <RevitAddinFile>$(RevitAddinsFolder)\ZipTools.2025.addin</RevitAddinFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_AddinLines Include='&lt;?xml version="1.0" encoding="utf-8"?&gt;' />
+    <_AddinLines Include='&lt;RevitAddIns&gt;' />
+    <_AddinLines Include='  &lt;AddIn Type="Application"&gt;' />
+    <_AddinLines Include='    &lt;Name&gt;ZipTools&lt;/Name&gt;' />
+    <_AddinLines Include='    &lt;Assembly&gt;$(RevitAddinsFolder)\$(AssemblyName).dll&lt;/Assembly&gt;' />
+    <_AddinLines Include='    &lt;FullClassName&gt;ZipTools._2025.App&lt;/FullClassName&gt;' />
+    <_AddinLines Include='    &lt;Vendor&gt;ZipTools&lt;/Vendor&gt;' />
+    <_AddinLines Include='    &lt;VendorId&gt;ZIPTOOLS&lt;/VendorId&gt;' />
+    <_AddinLines Include='    &lt;Description&gt;ZipTools multi-version addin (2025)&lt;/Description&gt;' />
+    <_AddinLines Include='  &lt;/AddIn&gt;' />
+    <_AddinLines Include='&lt;/RevitAddIns&gt;' />
+  </ItemGroup>
+
+  <Target Name="CopyToRevitAddins" AfterTargets="Build">
+    <!-- Create destination folder if it does not exist -->
+    <MakeDir Directories="$(RevitAddinsFolder)" Condition="!Exists('$(RevitAddinsFolder)')" />
+
+    <!-- Copy the built assembly to the Revit Addins folder -->
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(RevitAddinsFolder)" SkipUnchangedFiles="true" />
+
+    <!-- Write the .addin manifest. Overwrite existing file. -->
+    <WriteLinesToFile File="$(RevitAddinFile)" Lines="@(_AddinLines)" Overwrite="true" Encoding="UTF-8" />
+  </Target>
+
+</Project>
